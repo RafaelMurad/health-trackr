@@ -1,0 +1,188 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  password      String
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Health Data Relations
+  weights       Weight[]
+  sleepRecords  Sleep[]
+  moods         Mood[]
+  activities    Activity[]
+  waterIntakes  WaterIntake[]
+  meals         Meal[]
+  goals         Goal[]
+  achievements  Achievement[]
+
+  // User Preferences
+  preferences   UserPreferences?
+}
+
+model UserPreferences {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Units
+  weightUnit      String   @default("kg") // kg or lbs
+  heightUnit      String   @default("cm") // cm or ft
+  waterUnit       String   @default("ml") // ml or oz
+
+  // Profile
+  height          Float?
+  targetWeight    Float?
+  birthDate       DateTime?
+  gender          String?
+
+  // Goals
+  dailyWaterGoal  Int      @default(2000) // ml
+  dailyStepsGoal  Int      @default(10000)
+  dailyCaloriesGoal Int    @default(2000)
+  sleepGoalHours  Float    @default(8)
+
+  // App Settings
+  theme           String   @default("system") // light, dark, system
+  notifications   Boolean  @default(true)
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Weight {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  value     Float    // Weight in kg
+  note      String?
+  date      DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  @@index([userId, date])
+}
+
+model Sleep {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  startTime   DateTime
+  endTime     DateTime
+  quality     Int      @default(3) // 1-5 rating
+  deepSleep   Int?     // minutes
+  lightSleep  Int?     // minutes
+  remSleep    Int?     // minutes
+  awake       Int?     // minutes
+  note        String?
+  date        DateTime @default(now())
+  createdAt   DateTime @default(now())
+
+  @@index([userId, date])
+}
+
+model Mood {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  value     Int      // 1-5 scale (1=very bad, 5=excellent)
+  energy    Int?     // 1-5 scale
+  stress    Int?     // 1-5 scale
+  emotions  String?  // JSON array of emotion tags
+  note      String?
+  date      DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  @@index([userId, date])
+}
+
+model Activity {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type          String   // walking, running, cycling, workout, etc.
+  duration      Int      // minutes
+  calories      Int?
+  steps         Int?
+  distance      Float?   // km
+  heartRateAvg  Int?
+  heartRateMax  Int?
+  note          String?
+  date          DateTime @default(now())
+  createdAt     DateTime @default(now())
+
+  @@index([userId, date])
+}
+
+model WaterIntake {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount    Int      // ml
+  type      String   @default("water") // water, tea, coffee, juice, etc.
+  date      DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  @@index([userId, date])
+}
+
+model Meal {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  type      String   // breakfast, lunch, dinner, snack
+  calories  Int?
+  protein   Float?   // grams
+  carbs     Float?   // grams
+  fat       Float?   // grams
+  fiber     Float?   // grams
+  note      String?
+  image     String?
+  date      DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  @@index([userId, date])
+}
+
+model Goal {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        String    // weight, steps, water, sleep, calories, custom
+  title       String
+  description String?
+  target      Float
+  current     Float     @default(0)
+  unit        String
+  startDate   DateTime  @default(now())
+  endDate     DateTime?
+  completed   Boolean   @default(false)
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+model Achievement {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        String   // streak, milestone, challenge
+  name        String
+  description String
+  icon        String
+  unlockedAt  DateTime @default(now())
+
+  @@index([userId])
+}
