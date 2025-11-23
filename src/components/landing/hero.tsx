@@ -5,13 +5,14 @@ import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { FadeInUp, Float, StaggerContainer, StaggerItem } from '@/components/ui/motion'
-import { Activity, Heart, Moon, Droplets, Apple, Brain, Sparkles, ArrowRight, Play } from 'lucide-react'
+import { Sparkles, ArrowRight, Play, Zap, Shield, BarChart3, Code } from 'lucide-react'
+import { projectConfig } from '@/config/project.config'
 
-const healthMetrics = [
-  { icon: Heart, label: 'Heart Rate', value: '72', unit: 'bpm', color: 'cardio' },
-  { icon: Activity, label: 'Steps', value: '8,432', unit: 'steps', color: 'brand' },
-  { icon: Moon, label: 'Sleep', value: '7.5', unit: 'hrs', color: 'calm' },
-  { icon: Droplets, label: 'Water', value: '1,800', unit: 'ml', color: 'hydration' },
+const previewMetrics = [
+  { icon: Zap, label: 'Performance', value: '99', unit: '%', color: 'brand' },
+  { icon: Shield, label: 'Security', value: 'A+', unit: '', color: 'calm' },
+  { icon: BarChart3, label: 'Uptime', value: '99.9', unit: '%', color: 'energy' },
+  { icon: Code, label: 'Coverage', value: '95', unit: '%', color: 'info' },
 ]
 
 export function Hero() {
@@ -26,6 +27,12 @@ export function Hero() {
   const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.8])
 
   const springY = useSpring(y, { stiffness: 100, damping: 30 })
+
+  const { hero } = projectConfig.content
+  const highlightedTitle = hero.title.replace(
+    hero.titleHighlight,
+    `</span><br /><span class="gradient-text-animated">${hero.titleHighlight}</span><span>`
+  )
 
   return (
     <section
@@ -81,36 +88,37 @@ export function Hero() {
               >
                 <Sparkles className="h-4 w-4 text-brand-500" />
                 <span className="text-sm font-medium text-brand-600 dark:text-brand-400">
-                  AI-Powered Health Insights
+                  {projectConfig.tagline}
                 </span>
               </motion.div>
             </StaggerItem>
 
             <StaggerItem>
               <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
-                <span className="text-dark-900 dark:text-dark-50">Your Health,</span>
+                <span className="text-dark-900 dark:text-dark-50">{hero.title.split(hero.titleHighlight)[0]}</span>
                 <br />
-                <span className="gradient-text-animated">Reimagined</span>
+                <span className="gradient-text-animated">{hero.titleHighlight}</span>
               </h1>
             </StaggerItem>
 
             <StaggerItem>
               <p className="text-xl text-dark-600 dark:text-dark-300 max-w-lg leading-relaxed">
-                Track your wellness journey with intelligent insights. Monitor weight, sleep,
-                mood, activity, and nutrition — all in one beautiful, intuitive app.
+                {hero.subtitle}
               </p>
             </StaggerItem>
 
             <StaggerItem>
               <div className="flex flex-wrap gap-4">
-                <Link href="/register">
+                <Link href={hero.cta.primary.href}>
                   <Button size="xl" glow rightIcon={<ArrowRight className="h-5 w-5" />}>
-                    Start Free Trial
+                    {hero.cta.primary.text}
                   </Button>
                 </Link>
-                <Button variant="ghost" size="xl" leftIcon={<Play className="h-5 w-5" />}>
-                  Watch Demo
-                </Button>
+                <Link href={hero.cta.secondary.href}>
+                  <Button variant="ghost" size="xl" leftIcon={<Play className="h-5 w-5" />}>
+                    {hero.cta.secondary.text}
+                  </Button>
+                </Link>
               </div>
             </StaggerItem>
 
@@ -120,7 +128,7 @@ export function Hero() {
                   {[1, 2, 3, 4, 5].map((i) => (
                     <motion.div
                       key={i}
-                      className="h-10 w-10 rounded-full border-2 border-white dark:border-dark-900 bg-gradient-to-br from-brand-400 to-hydration-500"
+                      className="h-10 w-10 rounded-full border-2 border-white dark:border-dark-900 bg-gradient-to-br from-brand-400 to-brand-600"
                       initial={{ x: -20, opacity: 0 }}
                       animate={{ x: 0, opacity: 1 }}
                       transition={{ delay: 0.5 + i * 0.1 }}
@@ -129,10 +137,10 @@ export function Hero() {
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-dark-900 dark:text-dark-50">
-                    50,000+ users
+                    Trusted by thousands
                   </p>
                   <p className="text-sm text-dark-500">
-                    tracking their health daily
+                    of developers worldwide
                   </p>
                 </div>
               </div>
@@ -152,16 +160,16 @@ export function Hero() {
                 <div className="glass-card p-6 shadow-2xl">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="h-12 w-12 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center">
-                      <Heart className="h-6 w-6 text-white" />
+                      <Zap className="h-6 w-6 text-white" />
                     </div>
                     <div>
-                      <p className="text-sm text-dark-500">Today's Progress</p>
-                      <p className="text-lg font-bold text-dark-900 dark:text-dark-50">85% Complete</p>
+                      <p className="text-sm text-dark-500">Dashboard</p>
+                      <p className="text-lg font-bold text-dark-900 dark:text-dark-50">Overview</p>
                     </div>
                   </div>
 
                   <div className="space-y-4">
-                    {healthMetrics.map((metric, i) => (
+                    {previewMetrics.map((metric, i) => (
                       <motion.div
                         key={metric.label}
                         className="flex items-center justify-between p-3 rounded-xl bg-dark-50 dark:bg-dark-800/50"
@@ -196,11 +204,11 @@ export function Hero() {
               >
                 <div className="flex items-center gap-3">
                   <div className="h-10 w-10 rounded-full bg-brand-500 flex items-center justify-center">
-                    <Activity className="h-5 w-5 text-white" />
+                    <Zap className="h-5 w-5 text-white" />
                   </div>
                   <div>
-                    <p className="text-xs text-dark-500">Daily Goal</p>
-                    <p className="text-sm font-bold text-brand-500">+23% this week</p>
+                    <p className="text-xs text-dark-500">Performance</p>
+                    <p className="text-sm font-bold text-brand-500">+23% faster</p>
                   </div>
                 </div>
               </motion.div>
@@ -215,11 +223,11 @@ export function Hero() {
               >
                 <div className="flex items-center gap-3">
                   <div className="h-10 w-10 rounded-full bg-calm-500 flex items-center justify-center">
-                    <Brain className="h-5 w-5 text-white" />
+                    <Shield className="h-5 w-5 text-white" />
                   </div>
                   <div>
-                    <p className="text-xs text-dark-500">AI Insight</p>
-                    <p className="text-sm font-bold text-dark-900 dark:text-dark-50">Sleep improving!</p>
+                    <p className="text-xs text-dark-500">Security</p>
+                    <p className="text-sm font-bold text-dark-900 dark:text-dark-50">Enterprise grade</p>
                   </div>
                 </div>
               </motion.div>
@@ -233,12 +241,12 @@ export function Hero() {
                 transition={{ delay: 1.2 }}
               >
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-full bg-hydration-500 flex items-center justify-center">
-                    <Droplets className="h-5 w-5 text-white" />
+                  <div className="h-10 w-10 rounded-full bg-energy-500 flex items-center justify-center">
+                    <BarChart3 className="h-5 w-5 text-white" />
                   </div>
                   <div>
-                    <p className="text-xs text-dark-500">Hydration</p>
-                    <p className="text-sm font-bold text-hydration-500">90% today</p>
+                    <p className="text-xs text-dark-500">Analytics</p>
+                    <p className="text-sm font-bold text-energy-500">Real-time</p>
                   </div>
                 </div>
               </motion.div>

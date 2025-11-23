@@ -1,7 +1,7 @@
 {
-  "name": "health-trackr",
-  "version": "2.0.0",
-  "description": "Modern health tracking app with AI-powered insights and immersive UI",
+  "name": "nextjs-pro-boilerplate",
+  "version": "1.0.0",
+  "description": "Production-ready Next.js 14 boilerplate with TypeScript, Tailwind CSS, Framer Motion, Auth, and more",
   "private": true,
   "scripts": {
     "dev": "next dev",

@@ -1,3 +1,6 @@
+// Prisma Schema
+// Documentation: https://pris.ly/d/prisma-schema
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -7,182 +10,130 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// ============================================
+// USER & AUTHENTICATION
+// ============================================
+
 model User {
   id            String    @id @default(cuid())
   email         String    @unique
   name          String?
-  password      String
+  password      String?
   image         String?
+  emailVerified DateTime?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
-  // Health Data Relations
-  weights       Weight[]
-  sleepRecords  Sleep[]
-  moods         Mood[]
-  activities    Activity[]
-  waterIntakes  WaterIntake[]
-  meals         Meal[]
-  goals         Goal[]
-  achievements  Achievement[]
-
-  // User Preferences
+  // Relations
+  accounts      Account[]
+  sessions      Session[]
   preferences   UserPreferences?
+
+  // Add your custom relations here
+  // posts       Post[]
+  // projects    Project[]
+
+  @@index([email])
 }
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ============================================
+// USER PREFERENCES
+// ============================================
 
 model UserPreferences {
-  id              String   @id @default(cuid())
-  userId          String   @unique
-  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                 String  @id @default(cuid())
+  userId             String  @unique
+  theme              String  @default("system") // light, dark, system
+  emailNotifications Boolean @default(true)
+  pushNotifications  Boolean @default(false)
+  language           String  @default("en")
+  timezone           String  @default("UTC")
 
-  // Units
-  weightUnit      String   @default("kg") // kg or lbs
-  heightUnit      String   @default("cm") // cm or ft
-  waterUnit       String   @default("ml") // ml or oz
-
-  // Profile
-  height          Float?
-  targetWeight    Float?
-  birthDate       DateTime?
-  gender          String?
-
-  // Goals
-  dailyWaterGoal  Int      @default(2000) // ml
-  dailyStepsGoal  Int      @default(10000)
-  dailyCaloriesGoal Int    @default(2000)
-  sleepGoalHours  Float    @default(8)
-
-  // App Settings
-  theme           String   @default("system") // light, dark, system
-  notifications   Boolean  @default(true)
-
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-model Weight {
-  id        String   @id @default(cuid())
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  value     Float    // Weight in kg
-  note      String?
-  date      DateTime @default(now())
-  createdAt DateTime @default(now())
+// ============================================
+// EXAMPLE MODELS (customize for your app)
+// ============================================
 
-  @@index([userId, date])
-}
+// Uncomment and modify these examples as needed:
 
-model Sleep {
-  id          String   @id @default(cuid())
-  userId      String
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  startTime   DateTime
-  endTime     DateTime
-  quality     Int      @default(3) // 1-5 rating
-  deepSleep   Int?     // minutes
-  lightSleep  Int?     // minutes
-  remSleep    Int?     // minutes
-  awake       Int?     // minutes
-  note        String?
-  date        DateTime @default(now())
-  createdAt   DateTime @default(now())
+// model Post {
+//   id        String   @id @default(cuid())
+//   title     String
+//   content   String?
+//   published Boolean  @default(false)
+//   authorId  String
+//   createdAt DateTime @default(now())
+//   updatedAt DateTime @updatedAt
+//
+//   author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+//
+//   @@index([authorId])
+// }
 
-  @@index([userId, date])
-}
+// model Project {
+//   id          String   @id @default(cuid())
+//   name        String
+//   description String?
+//   status      String   @default("active") // active, archived, completed
+//   ownerId     String
+//   createdAt   DateTime @default(now())
+//   updatedAt   DateTime @updatedAt
+//
+//   owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+//
+//   @@index([ownerId])
+// }
 
-model Mood {
-  id        String   @id @default(cuid())
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  value     Int      // 1-5 scale (1=very bad, 5=excellent)
-  energy    Int?     // 1-5 scale
-  stress    Int?     // 1-5 scale
-  emotions  String?  // JSON array of emotion tags
-  note      String?
-  date      DateTime @default(now())
-  createdAt DateTime @default(now())
-
-  @@index([userId, date])
-}
-
-model Activity {
-  id            String   @id @default(cuid())
-  userId        String
-  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  type          String   // walking, running, cycling, workout, etc.
-  duration      Int      // minutes
-  calories      Int?
-  steps         Int?
-  distance      Float?   // km
-  heartRateAvg  Int?
-  heartRateMax  Int?
-  note          String?
-  date          DateTime @default(now())
-  createdAt     DateTime @default(now())
-
-  @@index([userId, date])
-}
-
-model WaterIntake {
-  id        String   @id @default(cuid())
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  amount    Int      // ml
-  type      String   @default("water") // water, tea, coffee, juice, etc.
-  date      DateTime @default(now())
-  createdAt DateTime @default(now())
-
-  @@index([userId, date])
-}
-
-model Meal {
-  id        String   @id @default(cuid())
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  name      String
-  type      String   // breakfast, lunch, dinner, snack
-  calories  Int?
-  protein   Float?   // grams
-  carbs     Float?   // grams
-  fat       Float?   // grams
-  fiber     Float?   // grams
-  note      String?
-  image     String?
-  date      DateTime @default(now())
-  createdAt DateTime @default(now())
-
-  @@index([userId, date])
-}
-
-model Goal {
-  id          String    @id @default(cuid())
-  userId      String
-  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  type        String    // weight, steps, water, sleep, calories, custom
-  title       String
-  description String?
-  target      Float
-  current     Float     @default(0)
-  unit        String
-  startDate   DateTime  @default(now())
-  endDate     DateTime?
-  completed   Boolean   @default(false)
-  completedAt DateTime?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-
-  @@index([userId])
-}
-
-model Achievement {
-  id          String   @id @default(cuid())
-  userId      String
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  type        String   // streak, milestone, challenge
-  name        String
-  description String
-  icon        String
-  unlockedAt  DateTime @default(now())
-
-  @@index([userId])
-}
+// model ApiKey {
+//   id        String   @id @default(cuid())
+//   name      String
+//   key       String   @unique
+//   userId    String
+//   lastUsed  DateTime?
+//   expiresAt DateTime?
+//   createdAt DateTime @default(now())
+//
+//   @@index([userId])
+//   @@index([key])
+// }

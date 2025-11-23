@@ -1,164 +1,253 @@
-# HealthTrackr 🏃‍♂️💪
+# Next.js Pro Boilerplate
 
-A modern, AI-powered health tracking application built with Next.js 14, featuring an immersive UI inspired by award-winning designs.
+A production-ready Next.js 14 boilerplate with TypeScript, Tailwind CSS, Framer Motion animations, authentication, and more. Built with best practices for rapid application development.
 
-![HealthTrackr Preview](./public/og-image.png)
+![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat-square&logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC?style=flat-square&logo=tailwind-css)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
 ## Features
 
-### 🎯 Comprehensive Health Tracking
-- **Weight Tracking** - Monitor your weight journey with beautiful visualizations
-- **Sleep Analysis** - Track sleep patterns, quality, and duration
-- **Mood Tracking** - Log emotions and discover patterns with AI insights
-- **Activity Monitor** - Track steps, workouts, and active minutes
-- **Hydration Tracker** - Stay hydrated with smart reminders
-- **Nutrition Logging** - Log meals and track macros
+- **Next.js 14** with App Router and Server Components
+- **TypeScript** for type safety
+- **Tailwind CSS** with custom design system
+- **Framer Motion** for smooth animations and transitions
+- **Prisma ORM** with SQLite (dev) / PostgreSQL (prod) support
+- **NextAuth.js** for authentication
+- **Zustand** for client state management
+- **Radix UI** primitives for accessible components
+- **Dark mode** support with next-themes
+- **Responsive** design throughout
+- **SEO** optimized with metadata API
 
-### 🤖 AI-Powered Insights
-- Personalized health recommendations
-- Pattern recognition and correlations
-- Smart goal suggestions
-- Predictive analytics
+## Quick Start
 
-### ✨ Modern UI/UX
-- Immersive scroll animations
-- Glass morphism design
-- Dark/Light theme support
-- Responsive design
-- Micro-interactions
-- Beautiful data visualizations
+```bash
+# Clone the repository
+git clone <your-repo-url> my-project
+cd my-project
 
-## Tech Stack
-
-- **Framework**: [Next.js 14](https://nextjs.org/) (App Router)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Animation**: [Framer Motion](https://www.framer.com/motion/)
-- **Database**: [Prisma](https://www.prisma.io/) + SQLite (dev) / PostgreSQL (prod)
-- **Authentication**: [NextAuth.js](https://next-auth.js.org/)
-- **Charts**: [Recharts](https://recharts.org/)
-- **State Management**: [Zustand](https://zustand-demo.pmnd.rs/)
-- **UI Components**: [Radix UI](https://www.radix-ui.com/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
-\`\`\`bash
-git clone https://github.com/yourusername/health-trackr.git
-cd health-trackr
-\`\`\`
-
-2. Install dependencies:
-\`\`\`bash
+# Install dependencies
 npm install
-\`\`\`
 
-3. Set up environment variables:
-\`\`\`bash
+# Set up environment variables
 cp .env.example .env
-\`\`\`
 
-4. Initialize the database:
-\`\`\`bash
+# Initialize database
+npx prisma generate
 npx prisma db push
-npm run db:seed
-\`\`\`
 
-5. Start the development server:
-\`\`\`bash
+# Start development server
 npm run dev
-\`\`\`
+```
 
-6. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Demo Account
-
-After seeding the database, you can log in with:
-- **Email**: demo@healthtrackr.app
-- **Password**: password123
+Open [http://localhost:3000](http://localhost:3000) to see your app.
 
 ## Project Structure
 
-\`\`\`
-src/
-├── app/                    # Next.js App Router
-│   ├── (auth)/            # Authentication pages
-│   ├── (dashboard)/       # Dashboard pages
-│   └── api/               # API routes
-├── components/
-│   ├── dashboard/         # Dashboard components
-│   ├── landing/           # Landing page components
-│   └── ui/                # Reusable UI components
-├── lib/                   # Utilities and configurations
-├── store/                 # Zustand state management
-└── types/                 # TypeScript types
-\`\`\`
+```
+├── docs/                    # Documentation
+│   ├── ARCHITECTURE.md      # Technical decisions (ADR)
+│   ├── WORKFLOW.md          # Development workflow
+│   └── COMPONENTS.md        # Component library docs
+│
+├── prisma/
+│   ├── schema.prisma        # Database schema
+│   └── seed.ts              # Seed data script
+│
+├── src/
+│   ├── app/                 # Next.js App Router
+│   │   ├── (auth)/          # Auth pages (login, register)
+│   │   ├── (dashboard)/     # Protected dashboard pages
+│   │   ├── api/             # API routes
+│   │   └── page.tsx         # Landing page
+│   │
+│   ├── components/
+│   │   ├── ui/              # Reusable UI components
+│   │   ├── landing/         # Landing page sections
+│   │   └── dashboard/       # Dashboard components
+│   │
+│   ├── config/
+│   │   └── project.config.ts # Centralized configuration
+│   │
+│   ├── lib/                 # Utilities and configs
+│   └── store/               # Zustand store
+│
+└── tailwind.config.ts       # Tailwind configuration
+```
 
-## Scripts
+## Configuration
 
-\`\`\`bash
-npm run dev        # Start development server
-npm run build      # Build for production
-npm run start      # Start production server
-npm run lint       # Run ESLint
-npm run db:push    # Push Prisma schema to database
-npm run db:studio  # Open Prisma Studio
-npm run db:seed    # Seed database with sample data
-\`\`\`
+All project customization is centralized in `src/config/project.config.ts`:
 
-## Environment Variables
+```typescript
+export const projectConfig = {
+  name: 'My App',
+  tagline: 'Your tagline here',
+  logo: {
+    icon: '✦',
+    text: 'MyApp',
+  },
+  features: {
+    auth: { enabled: true },
+    darkMode: true,
+  },
+  // ... more options
+}
+```
 
-\`\`\`env
-# Database
-DATABASE_URL="file:./dev.db"
+## Available Scripts
 
-# NextAuth
-NEXTAUTH_URL="http://localhost:3000"
-NEXTAUTH_SECRET="your-secret-key"
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
+| `npm run db:push` | Push schema to database |
+| `npm run db:studio` | Open Prisma Studio |
+| `npm run db:seed` | Seed database |
 
-# App
-NEXT_PUBLIC_APP_NAME="HealthTrackr"
-NEXT_PUBLIC_APP_URL="http://localhost:3000"
-\`\`\`
+## UI Components
+
+The boilerplate includes a comprehensive component library:
+
+### Primitives
+- **Button** - Multiple variants (default, secondary, outline, ghost, gradient, glow)
+- **Card** - Glass morphism cards with hover effects
+- **Input** - Form inputs with labels and error states
+- **Badge** - Status indicators
+- **Progress** - Progress bars with animations
+
+### Motion Components
+- **FadeIn** - Fade in on scroll
+- **FadeInUp** - Slide up while fading
+- **StaggerContainer** - Staggered children animations
+- **HoverScale** - Scale on hover
+- **Float** - Floating animation
+- **Parallax** - Scroll parallax effect
+
+See [docs/COMPONENTS.md](docs/COMPONENTS.md) for full documentation.
+
+## Authentication
+
+Authentication is handled by NextAuth.js with credentials provider by default.
+
+```typescript
+// src/lib/auth.ts - Configure providers
+export const authOptions: AuthOptions = {
+  providers: [
+    CredentialsProvider({
+      // Your configuration
+    }),
+    // Add more providers (Google, GitHub, etc.)
+  ],
+}
+```
+
+## Database
+
+Prisma ORM with a flexible schema:
+
+```prisma
+// prisma/schema.prisma
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  // Add your fields
+}
+```
+
+Commands:
+```bash
+npx prisma db push    # Apply schema changes
+npx prisma studio     # Visual database editor
+npx prisma generate   # Generate client
+```
+
+## Styling
+
+### Tailwind Configuration
+
+Custom design tokens in `tailwind.config.ts`:
+
+- **Colors**: Brand, energy, calm, info, dark palettes
+- **Animations**: fade-in, float, pulse-glow, shimmer
+- **Shadows**: Custom glow effects
+
+### CSS Variables
+
+Theme variables in `src/app/globals.css`:
+
+```css
+:root {
+  --brand-500: 34 197 94;
+  --background: 255 255 255;
+  /* ... */
+}
+```
 
 ## Deployment
 
 ### Vercel (Recommended)
 
-1. Push your code to GitHub
-2. Import the project in [Vercel](https://vercel.com)
-3. Add environment variables
-4. Deploy!
+1. Push to GitHub
+2. Import project in Vercel
+3. Set environment variables
+4. Deploy
 
 ### Docker
 
-\`\`\`bash
-docker build -t health-trackr .
-docker run -p 3000:3000 health-trackr
-\`\`\`
+```dockerfile
+FROM node:20-alpine
+WORKDIR /app
+COPY . .
+RUN npm ci && npx prisma generate && npm run build
+EXPOSE 3000
+CMD ["npm", "start"]
+```
 
-## Contributing
+## Environment Variables
 
-Contributions are welcome! Please read our [Contributing Guide](CONTRIBUTING.md) for details.
+```env
+# Database
+DATABASE_URL="file:./dev.db"
+
+# Auth
+NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_SECRET="your-secret-key"
+
+# Optional: OAuth
+GOOGLE_CLIENT_ID=""
+GOOGLE_CLIENT_SECRET=""
+```
+
+## Documentation
+
+- [Architecture Decisions](docs/ARCHITECTURE.md) - Technical decisions and rationale
+- [Development Workflow](docs/WORKFLOW.md) - Git workflow, adding features
+- [Component Library](docs/COMPONENTS.md) - UI component documentation
+
+## Tech Stack
+
+| Category | Technology |
+|----------|------------|
+| Framework | Next.js 14 |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Animation | Framer Motion |
+| Database | Prisma + SQLite/PostgreSQL |
+| Auth | NextAuth.js |
+| State | Zustand |
+| UI | Radix Primitives |
+| Icons | Lucide React |
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- Design inspiration from [Awwwards](https://www.awwwards.com/)
-- Icons from [Lucide](https://lucide.dev/)
-- UI components from [Radix UI](https://www.radix-ui.com/)
+MIT License - feel free to use for personal and commercial projects.
 
 ---
 
-Built with ❤️ for better health
+Built with care for the freelancing journey.

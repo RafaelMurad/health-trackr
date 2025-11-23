@@ -6,32 +6,35 @@ import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { signOut } from 'next-auth/react'
 import { cn } from '@/lib/utils'
+import { projectConfig } from '@/config/project.config'
 import {
-  Heart,
   LayoutDashboard,
-  Scale,
-  Moon,
-  Brain,
-  Activity,
-  Droplets,
-  Apple,
-  Target,
+  BarChart3,
+  Users,
+  FileText,
   Settings,
   LogOut,
   ChevronLeft,
   ChevronRight,
   Sparkles,
+  Zap,
 } from 'lucide-react'
+
+// Icon mapping for dynamic icons from config
+const iconMap: Record<string, typeof LayoutDashboard> = {
+  LayoutDashboard,
+  BarChart3,
+  Users,
+  FileText,
+  Settings,
+  Zap,
+}
 
 const mainLinks = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/dashboard/weight', icon: Scale, label: 'Weight' },
-  { href: '/dashboard/sleep', icon: Moon, label: 'Sleep' },
-  { href: '/dashboard/mood', icon: Brain, label: 'Mood' },
-  { href: '/dashboard/activity', icon: Activity, label: 'Activity' },
-  { href: '/dashboard/hydration', icon: Droplets, label: 'Hydration' },
-  { href: '/dashboard/nutrition', icon: Apple, label: 'Nutrition' },
-  { href: '/dashboard/goals', icon: Target, label: 'Goals' },
+  { href: '/dashboard/analytics', icon: BarChart3, label: 'Analytics' },
+  { href: '/dashboard/users', icon: Users, label: 'Users' },
+  { href: '/dashboard/reports', icon: FileText, label: 'Reports' },
 ]
 
 const bottomLinks = [
@@ -57,10 +60,10 @@ export function Sidebar() {
       <div className="p-4 border-b border-dark-200 dark:border-dark-800">
         <Link href="/dashboard" className="flex items-center gap-3">
           <motion.div
-            className="h-10 w-10 rounded-xl bg-gradient-to-br from-brand-500 to-hydration-500 flex items-center justify-center shadow-glow-sm flex-shrink-0"
+            className="h-10 w-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center shadow-glow-sm flex-shrink-0"
             whileHover={{ scale: 1.1, rotate: 5 }}
           >
-            <Heart className="h-5 w-5 text-white" />
+            <span className="text-xl text-white">{projectConfig.logo.icon}</span>
           </motion.div>
           <AnimatePresence>
             {!isCollapsed && (
@@ -70,7 +73,7 @@ export function Sidebar() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -10 }}
               >
-                Health<span className="text-brand-500">Trackr</span>
+                {projectConfig.logo.text}
               </motion.span>
             )}
           </AnimatePresence>
@@ -122,7 +125,7 @@ export function Sidebar() {
         })}
       </nav>
 
-      {/* AI Insights banner */}
+      {/* Pro upgrade banner */}
       <AnimatePresence>
         {!isCollapsed && (
           <motion.div
@@ -134,17 +137,17 @@ export function Sidebar() {
             <div className="flex items-center gap-2 mb-2">
               <Sparkles className="h-4 w-4 text-brand-500" />
               <span className="text-sm font-semibold text-dark-900 dark:text-dark-50">
-                AI Insights
+                Pro Features
               </span>
             </div>
             <p className="text-xs text-dark-600 dark:text-dark-400 mb-3">
-              Get personalized health recommendations
+              Unlock advanced analytics and more
             </p>
             <Link
-              href="/dashboard/insights"
+              href="/dashboard/upgrade"
               className="text-xs font-medium text-brand-500 hover:text-brand-600"
             >
-              View Insights →
+              Upgrade Now →
             </Link>
           </motion.div>
         )}
@@ -189,8 +192,8 @@ export function Sidebar() {
           className={cn(
             'flex items-center gap-3 px-3 py-3 rounded-xl w-full',
             'text-dark-600 dark:text-dark-400',
-            'hover:bg-cardio-50 dark:hover:bg-cardio-900/20',
-            'hover:text-cardio-600 dark:hover:text-cardio-400',
+            'hover:bg-red-50 dark:hover:bg-red-900/20',
+            'hover:text-red-600 dark:hover:text-red-400',
             'transition-all duration-200'
           )}
           whileHover={{ x: 4 }}

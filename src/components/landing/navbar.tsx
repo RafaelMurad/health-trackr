@@ -4,15 +4,9 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { Heart, Menu, X, Moon, Sun } from 'lucide-react'
+import { Menu, X, Moon, Sun, Sparkles } from 'lucide-react'
 import { useTheme } from 'next-themes'
-
-const navLinks = [
-  { href: '#features', label: 'Features' },
-  { href: '#testimonials', label: 'Testimonials' },
-  { href: '#pricing', label: 'Pricing' },
-  { href: '#faq', label: 'FAQ' },
-]
+import { projectConfig } from '@/config/project.config'
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -29,6 +23,8 @@ export function Navbar() {
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  const navLinks = projectConfig.navigation.main
 
   return (
     <>
@@ -47,14 +43,14 @@ export function Navbar() {
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 group">
               <motion.div
-                className="h-10 w-10 rounded-xl bg-gradient-to-br from-brand-500 to-hydration-500 flex items-center justify-center shadow-glow-sm"
+                className="h-10 w-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center shadow-glow-sm"
                 whileHover={{ scale: 1.1, rotate: 5 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 17 }}
               >
-                <Heart className="h-5 w-5 text-white" />
+                <span className="text-xl text-white">{projectConfig.logo.icon}</span>
               </motion.div>
               <span className="text-xl font-bold text-dark-900 dark:text-dark-50">
-                Health<span className="text-brand-500">Trackr</span>
+                {projectConfig.logo.text}
               </span>
             </Link>
 
@@ -75,7 +71,7 @@ export function Navbar() {
             {/* Right side */}
             <div className="flex items-center gap-4">
               {/* Theme toggle */}
-              {mounted && (
+              {mounted && projectConfig.features.darkMode && (
                 <motion.button
                   onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                   className="h-10 w-10 rounded-xl bg-dark-100 dark:bg-dark-800 flex items-center justify-center text-dark-600 dark:text-dark-300 hover:text-brand-500"
@@ -91,16 +87,18 @@ export function Navbar() {
               )}
 
               {/* Auth buttons */}
-              <div className="hidden sm:flex items-center gap-3">
-                <Link href="/login">
-                  <Button variant="ghost" size="md">
-                    Sign In
-                  </Button>
-                </Link>
-                <Link href="/register">
-                  <Button size="md">Get Started</Button>
-                </Link>
-              </div>
+              {projectConfig.features.auth.enabled && (
+                <div className="hidden sm:flex items-center gap-3">
+                  <Link href="/login">
+                    <Button variant="ghost" size="md">
+                      Sign In
+                    </Button>
+                  </Link>
+                  <Link href="/register">
+                    <Button size="md">Get Started</Button>
+                  </Link>
+                </div>
+              )}
 
               {/* Mobile menu button */}
               <motion.button
@@ -162,16 +160,18 @@ export function Navbar() {
                 ))}
               </div>
 
-              <div className="mt-6 pt-6 border-t border-dark-200 dark:border-dark-700 space-y-3">
-                <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>
-                  <Button variant="secondary" fullWidth>
-                    Sign In
-                  </Button>
-                </Link>
-                <Link href="/register" onClick={() => setIsMobileMenuOpen(false)}>
-                  <Button fullWidth>Get Started</Button>
-                </Link>
-              </div>
+              {projectConfig.features.auth.enabled && (
+                <div className="mt-6 pt-6 border-t border-dark-200 dark:border-dark-700 space-y-3">
+                  <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Button variant="secondary" fullWidth>
+                      Sign In
+                    </Button>
+                  </Link>
+                  <Link href="/register" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Button fullWidth>Get Started</Button>
+                  </Link>
+                </div>
+              )}
             </motion.div>
           </motion.div>
         )}
